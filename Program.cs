@@ -308,7 +308,7 @@ namespace BankAccount
             Console.WriteLine($"Business Name: {account2.GetBusinessName()}");
 
             Console.WriteLine("\nTesting SetBuisnessName on Account 1:");
-            account1.SetBuisnessName("Business1 Renamed");
+            account1.SetBusinessName("Business1 Renamed");
             Console.WriteLine($"New business name: {account1.GetBusinessName()} (expected 'Business1 Renamed')");
 
             Console.WriteLine("\nTesting inherited Deposit/Withdraw on Account 1:");
@@ -321,12 +321,12 @@ namespace BankAccount
             CheckingAccount employee = new CheckingAccount(777, 888, 999, "employee1");
             Console.WriteLine($"Employee balance before: {employee.GetAccountBalance()} (expected 0)");
 
-            Console.WriteLine($"Pay(-100) returns: {account1.paycheck_for_checking_account(-100, employee)} (expected False, negative amount)");
-            Console.WriteLine($"Pay(2000) returns: {account1.paycheck_for_checking_account(2000, employee)} (expected False, exceeds overdraft)");
+            Console.WriteLine($"Pay(-100) returns: {account1.PaycheckForCheckingAccount(-100, employee)} (expected False, negative amount)");
+            Console.WriteLine($"Pay(2000) returns: {account1.PaycheckForCheckingAccount(2000, employee)} (expected False, exceeds overdraft)");
             Console.WriteLine($"Business balance unchanged: {account1.GetAccountBalance()} (expected -500)");
             Console.WriteLine($"Employee balance unchanged: {employee.GetAccountBalance()} (expected 0)");
 
-            Console.WriteLine($"Pay(300) returns: {account1.paycheck_for_checking_account(300, employee)} (expected True)");
+            Console.WriteLine($"Pay(300) returns: {account1.PaycheckForCheckingAccount(300, employee)} (expected True)");
             Console.WriteLine($"Business balance after payment: {account1.GetAccountBalance()} (expected -800)");
             Console.WriteLine($"Employee balance after payment: {employee.GetAccountBalance()} (expected 300)");
 

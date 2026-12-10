@@ -11,54 +11,54 @@ namespace BankAccount
     internal class SavingAccount : BasicAccount
     {
         /* --- For part 2 - deleted because it it is now inhereted from BasicAccount
-        private int bank_number;
-        private int location_number;
-        private int account_number;
-        private string owner_ID;
-        private double account_balance;
+        private int bankNumber;
+        private int locationNumber;
+        private int accountNumber;
+        private string ownerID;
+        private double accountBalance;
         */
-        private DateTime saving_end_date; //we didn't make anything called Date so I assume meant DateTime (part 1)
+        private DateTime savingEndDate; //we didn't make anything called Date so I assume meant DateTime (part 1)
 
 
         //--- For part 2 - constractor method changed to match inheritance rules.
-        public SavingAccount(int bank_number, int location_number, int account_number, string owner_ID, DateTime saving_end_date) :
-            base(bank_number, location_number, account_number, owner_ID)
+        public SavingAccount(int bankNumber, int locationNumber, int accountNumber, string ownerID, DateTime savingEndDate) :
+            base(bankNumber, locationNumber, accountNumber, ownerID)
         {
-            this.saving_end_date = saving_end_date;
+            this.savingEndDate = savingEndDate;
         }
 
         /* --- For part 2 - deleted because it it is now inhereted from BasicAccount.
         public int GetBankNumber()
-        { return this.bank_number; }
+        { return this.bankNumber; }
         public int GetLocationNumber()
-        { return this.location_number; }
+        { return this.locationNumber; }
         public int GetAccountNumber()
-        { return this.account_number; }
+        { return this.accountNumber; }
         public string GetOwnerID()
-        { return this.owner_ID; }
+        { return this.ownerID; }
         public double GetAccountBalance()
-        { return this.account_balance; }
+        { return this.accountBalance; }
         */
 
         public DateTime GetSavingEndDate()
-        { return this.saving_end_date; }
-        public void SetSavingEndDate(DateTime saving_end_date)
+        { return this.savingEndDate; }
+        public void SetSavingEndDate(DateTime savingEndDate)
         {
-            this.saving_end_date = saving_end_date;
+            this.savingEndDate = savingEndDate;
         }
 
         // --- For part 2 - ToString method changed to match inheritance rules.
         public override string ToString()
         {
             return base.ToString() +
-                $", Saving End Date: {this.saving_end_date}";
+                $", Saving End Date: {this.savingEndDate}";
         }
         /* --- For part 2 - deleted because it it is now inherited from BasicAccount.
         public bool Deposit(double amount)
         {
             if (amount > 0)
             {
-                this.account_balance += amount;
+                this.accountBalance += amount;
                 return true;
             }
             return false;
@@ -66,12 +66,12 @@ namespace BankAccount
         */
 
 
-        // Withdraws the entire saving balance, but only if withdrawDate is on/after saving_end_date. (part 1)
+        // Withdraws the entire saving balance, but only if withdrawDate is on/after savingEndDate. (part 1)
         public bool Withdraw(DateTime withdrawDate)
         {
-            if (withdrawDate >= this.saving_end_date)
+            if (withdrawDate >= this.savingEndDate)
             {
-                this.account_balance = 0.0;
+                this.accountBalance = 0.0;
                 return true;
             }
             return false;

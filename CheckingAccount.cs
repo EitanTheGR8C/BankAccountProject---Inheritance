@@ -11,49 +11,49 @@ namespace BankAccount
     internal class CheckingAccount : BasicAccount
     {
         /* --- For part 2 - deleted because it it is now inhereted from BasicAccount
-        private int bank_number;
-        private int location_number;
-        private int account_number;
-        private string owner_ID;
-        private double account_balance;
+        private int bankNumber;
+        private int locationNumber;
+        private int accountNumber;
+        private string ownerID;
+        private double accountBalance;
         */
 
-        private double permitted_overdraft_amount;//doesn't need to change because it doesn't change in the BusinessAccount so can stay private.
-        private const double deafult_permitted_overdraft_amount = 1000.0;
+        private double permittedOverdraftAmount;//doesn't need to change because it doesn't change in the BusinessAccount so can stay private.
+        private const double DefaultPermittedOverdraftAmount = 1000.0;
 
         //--- For part 2 - constractors methods changed to match inheritance rules.
-        public CheckingAccount(int bank_number, int location_number, int account_number, string owner_ID):
-            base(bank_number, location_number, account_number, owner_ID) // Constructor with default permitted overdraft amount(part 1 remark)
+        public CheckingAccount(int bankNumber, int locationNumbe, int accountNumber, string ownerID):
+            base(bankNumber, locationNumbe, accountNumber, ownerID) // Constructor with default permitted overdraft amount(part 1 remark)
         {
-            this.permitted_overdraft_amount = deafult_permitted_overdraft_amount;
+            this.permittedOverdraftAmount = DefaultPermittedOverdraftAmount;
         }
-        public CheckingAccount(int bank_number, int location_number, int account_number, string owner_ID, double permitted_overdraft_amount):
-            base(bank_number, location_number, account_number, owner_ID) //regular constructor with permitted overdraft amount(part 1 remark)  
-        {          
-            this.permitted_overdraft_amount = permitted_overdraft_amount;
+        public CheckingAccount(int bankNumber, int locationNumbe, int accountNumber, string ownerID, double permittedOverdraftAmount):
+            base(bankNumber, locationNumbe, accountNumber, ownerID) //regular constructor with permitted overdraft amount(part 1 remark)  
+        {
+            SetPermittedOverdraftAmount(permittedOverdraftAmount);
         }
 
 
         /* --- For part 2 - deleted because it it is now inhereted from BasicAccount
         public int GetBankNumber()
-        { return this.bank_number; }
+        { return this.bankNumber; }
         public int GetLocationNumber()
-        { return this.location_number; }
+        { return this.locationNumber; }
         public int GetAccountNumber()
-        { return this.account_number; }
+        { return this.accountNumber; }
         public string GetOwnerID()
-        { return this.owner_ID; }
+        { return this.ownerID; }
         public double GetAccountBalance()
-        { return this.account_balance; }
+        { return this.accountBalance; }
         */
 
         public double GetPermittedOverdraftAmount()
-        { return this.permitted_overdraft_amount; }
-        public void SetPermittedOverdraftAmount(double permitted_overdraft_amount)
+        { return this.permittedOverdraftAmount; }
+        public void SetPermittedOverdraftAmount(double permittedOverdraftAmount)
         {
-            if(permitted_overdraft_amount >= 0)
+            if(permittedOverdraftAmount >= 0)
             {
-                this.permitted_overdraft_amount = permitted_overdraft_amount;
+                this.permittedOverdraftAmount = permittedOverdraftAmount;
             }
         }
 
@@ -61,7 +61,7 @@ namespace BankAccount
         public override string ToString()
         {
             return base.ToString() +
-                $", Permitted Overdraft Amount: {this.permitted_overdraft_amount}";
+                $", Permitted Overdraft Amount: {this.permittedOverdraftAmount}";
         }
 
         /* --- For part 2 - deleted because it it is now inhereted from BasicAccount
@@ -69,7 +69,7 @@ namespace BankAccount
         {
             if (amount > 0)
             {
-                this.account_balance += amount;
+                this.accountBalance += amount;
                 return true;
             }
             return false;
@@ -78,9 +78,9 @@ namespace BankAccount
 
         public bool Withdraw(double amount)
         {
-            if (amount > 0 && this.account_balance - amount >= -this.permitted_overdraft_amount)
+            if (amount > 0 && this.accountBalance - amount >= -this.permittedOverdraftAmount)
             {
-                this.account_balance -= amount;
+                this.accountBalance -= amount;
                 return true;
             }
             return false;
