@@ -114,6 +114,22 @@ namespace BankAccount
             Console.WriteLine("\nTesting GetIDRichest (Q11):");
             Console.WriteLine($"GetIDRichest returns: {bank.GetIDRichest()} (expected bizOwner1)");
 
+            Console.WriteLine("\nTesting GetIDRichest with an overdraft (Q11):");
+            BankServices overdraftBank = new BankServices(3);
+            CheckingAccount ownerAFirst = new CheckingAccount(1, 1, 4001, "ownerA");
+            CheckingAccount ownerB = new CheckingAccount(1, 1, 4002, "ownerB");
+            CheckingAccount ownerASecond = new CheckingAccount(1, 1, 4003, "ownerA", 1000.0);
+
+            ownerAFirst.Deposit(800);
+            ownerB.Deposit(200);
+            ownerASecond.Withdraw(700);
+
+            overdraftBank.Add(ownerAFirst);
+            overdraftBank.Add(ownerB);
+            overdraftBank.Add(ownerASecond);
+
+            Console.WriteLine($"ownerA's second account balance: {ownerASecond.GetAccountBalance()} (expected -700)");
+            Console.WriteLine($"GetIDRichest returns: {overdraftBank.GetIDRichest()} (expected ownerB)");
             Console.WriteLine("\nTesting ZeroSavings (Q12):");
             SavingAccount[] zeroAccounts = bank.ZeroSavings();
             if (zeroAccounts == null)
@@ -149,7 +165,6 @@ namespace BankAccount
                         Console.WriteLine(loans[i] + " (expected Type:Checking, Num:3002, ID:owner3, Balance:600)");
                 }
             }
-
             Console.WriteLine("\nTesting with empty slots:");
             BankServices bankWithEmptySlots = new BankServices(4);
             Console.WriteLine($"Add sav1 returns: {bankWithEmptySlots.Add(sav1)} (expected True)");

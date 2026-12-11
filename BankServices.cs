@@ -18,16 +18,16 @@ namespace BankAccount
 
         public BasicAccount[] GetAccounts()
             { return accounts; }
-        public void SetAccounts(BasicAccount[] new_accounts)
-        { this.accounts = new_accounts; }
+        public void SetAccounts(BasicAccount[] newAccounts)
+        { this.accounts = newAccounts; }
 
-        public bool Add(BasicAccount to_add)//7
+        public bool Add(BasicAccount toAdd)//7
         {
             for (int i = 0; accounts != null && i < accounts.Length; i++)
             {
                 if (accounts[i] == null)
                 {
-                    accounts[i] = to_add;
+                    accounts[i] = toAdd;
                     return true;
                 }
             }
@@ -94,47 +94,47 @@ namespace BankAccount
             return accountsRet;
         }
 
-        public string GetIDRichest()//Q11
-        {//only 1 richest
+        public string GetIDRichest() // Q11
+        {
             if (accounts == null)
                 return null;
-            (string Id, double amount)[] IDAndAmount = new (string, double)[accounts.Length];
-            int IDAndAmountCNT = 0;
-            double currentMax = double.MinValue;
-            int maxIndex = 0;
+
+            (string Id, double amount)[] idAndAmount = new (string, double)[accounts.Length];
+            int idAndAmountCount = 0;
+
             for (int i = 0; i < accounts.Length; i++)
             {
                 if (accounts[i] == null)
                     continue;
-                for (int j = 0; j < IDAndAmount.Length; j++)
-                { 
-                    if (IDAndAmount[j] == (null, 0))
-                    {
-                        IDAndAmountCNT++;
-                        IDAndAmount[j] = (accounts[i].GetOwnerID(), accounts[i].GetAccountBalance());
-                        if (IDAndAmount[j].amount >= currentMax)
-                        {
-                            currentMax = IDAndAmount[j].amount;
-                            maxIndex = i;
-                        }
-                        break;
-                    }
-                    else if (IDAndAmount[j].Id == accounts[i].GetOwnerID())
-                    {
-                        IDAndAmount[j].amount += accounts[i].GetAccountBalance();
-                        if (IDAndAmount[j].amount >= currentMax)
-                        {
-                            currentMax = IDAndAmount[j].amount;
-                            maxIndex = i;
-                        }
-                        break;
-                    }
+
+                string id = accounts[i].GetOwnerID();
+                double balance = accounts[i].GetAccountBalance();
+                int j = 0;
+                while (j < idAndAmountCount && idAndAmount[j].Id != id)
+                    j++;
+
+                if (j == idAndAmountCount)
+                {
+                    idAndAmount[j] = (id, balance);
+                    idAndAmountCount++;
+                }
+                else
+                {
+                    idAndAmount[j].amount += balance;
                 }
             }
 
-            if (IDAndAmountCNT == 0)
+            if (idAndAmountCount == 0)
                 return null;
-            return accounts[maxIndex].GetOwnerID();
+
+            int maxIndex = 0;
+            for (int i = 1; i < idAndAmountCount; i++)
+            {
+                if (idAndAmount[i].amount > idAndAmount[maxIndex].amount)
+                    maxIndex = i;
+            }
+
+            return idAndAmount[maxIndex].Id;
         }
 
 
@@ -150,9 +150,9 @@ namespace BankAccount
                 {
                     if (accounts[i].GetAccountBalance() == 0)
                     {
-                        SavingAccount SAccount = (SavingAccount)accounts[i];
+                        SavingAccount savingAccount = (SavingAccount)accounts[i];
                         Array.Resize(ref accountsRet, accountsRet.Length + 1);
-                        accountsRet[accountsRet.Length - 1] = SAccount;
+                        accountsRet[accountsRet.Length - 1] = savingAccount;
                     }
                 }
             }
